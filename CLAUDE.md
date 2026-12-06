@@ -15,7 +15,7 @@ Pixel Grid Studio: a client-only React 19 + Vite app that turns a photo into a g
 
 ## Deploy
 
-Hosted on **Cloudflare Pages**, with the domain from Cloudflare Registrar. Pages builds from the GitHub repo (`origin`) on every push to the production branch: build command `npm run build`, output directory `dist`. The Node version comes from `.nvmrc` (22). `vite.config.js` uses `import.meta.dirname`, which needs Node 20.11+. The custom domain is attached in the Pages project settings, not with a `CNAME` file. `base: './'` keeps asset paths relative, so preview deployments on `*.pages.dev` work too.
+Hosted as a **Cloudflare Worker with static assets** (Workers Builds, not Pages), named `pixelize`, at `pixels.andysimpson.dev`. The domain is from Cloudflare Registrar. Every push to `main` builds and deploys: build command `npm run build`, deploy command `npx wrangler deploy`. [wrangler.jsonc](wrangler.jsonc) serves `./dist`. Its `name` must match the Worker's name in the dashboard. `html_handling: auto-trailing-slash` serves `about.html` at `/about`, which is why the canonical URLs drop `.html`. The Node version comes from `.nvmrc` (22). `vite.config.js` uses `import.meta.dirname`, which needs Node 20.11+. The custom domain is attached in the Worker's Domains settings, not with a `CNAME` file. Check config changes with `npm run build && npx wrangler deploy --dry-run`.
 
 ## Site, SEO and ads
 

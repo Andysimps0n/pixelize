@@ -12,7 +12,7 @@ const escapeHtml = (s) =>
 // and emits ads.txt, robots.txt and sitemap.xml from site.config.js.
 function sitePlugin() {
   const { url, contactEmail, adsense } = site
-  // Cloudflare Pages serves about.html at /about (and 308-redirects /about.html there),
+  // Cloudflare serves about.html at /about (and redirects /about.html there; see wrangler.jsonc),
   // so canonical URLs and the sitemap use the address without .html.
   const pagePath = (file) => (file === 'index.html' ? '/' : `/${file.replace(/\.html$/, '')}`)
 

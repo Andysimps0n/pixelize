@@ -9,10 +9,10 @@ export default {
     'Free online tool that turns any photo into a grid of gray squares, circles, stars and other shapes. Runs in your browser and exports PNG or SVG.',
 
   // Your domain, with https:// and no trailing slash, e.g. 'https://pixelgrid.app'.
-  url: 'https://pixels.andysimpson.com',
+  url: 'https://pixels.andysimpson.dev',
 
   // Shown on the About and Privacy pages.
-  contactEmail: '',
+  contactEmail: 'rladmscks0714@gmail.com',
 
   adsense: {
     // Publisher ID from AdSense → Account → Account information, e.g. 'ca-pub-1234567890123456'.
