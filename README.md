@@ -15,16 +15,18 @@ npm run dev
 npm run build
 ```
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers)
 
-1. Push this repo to GitHub.
-2. In the Cloudflare dashboard, create a Pages project connected to the repo (Workers & Pages → Create → Pages → Connect to Git), with:
-   - Framework preset: **Vite** (or None)
+The site runs as a Cloudflare Worker named `pixelize` that serves the built `dist/` folder ([wrangler.jsonc](wrangler.jsonc)). It lives at `pixels.andysimpson.dev`.
+
+1. In Cloudflare, go to Workers & Pages → `pixelize` → Settings → Build, and set:
    - Build command: `npm run build`
-   - Build output directory: `dist`
+   - Deploy command: `npx wrangler deploy`
    Cloudflare reads the Node version from `.nvmrc`.
-3. Buy the domain in Cloudflare (Domain Registration → Register Domains). Then add it under the Pages project → Custom domains. Cloudflare creates the DNS records and the HTTPS certificate.
-4. Every push to the production branch redeploys. Other branches get preview URLs on `*.pages.dev`.
+2. Every push to `main` builds and deploys.
+3. To attach the domain, open the Worker's Domains tab (Settings → Domains & Routes), choose Add → Custom domain, and enter `pixels.andysimpson.dev`. Cloudflare creates the DNS record and the HTTPS certificate.
+
+To check the config locally: `npm run build && npx wrangler deploy --dry-run`.
 
 ## Before deploying
 
