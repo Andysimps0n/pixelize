@@ -13,7 +13,13 @@ Pixel Grid Studio: a client-only React 19 + Vite app that turns a photo into a g
 - `npm run build` — production build to `dist/`
 - `npm run preview` — serve the built `dist/`
 
-`vite.config.js` sets `base: './'` so `dist/` can be deployed to GitHub Pages as is. Keep relative asset paths.
+## Deploy
+
+Hosted on **Cloudflare Pages**, with the domain from Cloudflare Registrar. Pages builds from the GitHub repo (`origin`) on every push to the production branch: build command `npm run build`, output directory `dist`. The Node version comes from `.nvmrc` (22). `vite.config.js` uses `import.meta.dirname`, which needs Node 20.11+. The custom domain is attached in the Pages project settings, not with a `CNAME` file. `base: './'` keeps asset paths relative, so preview deployments on `*.pages.dev` work too.
+
+## Site, SEO and ads
+
+[site.config.js](site.config.js) holds the domain, contact email and AdSense IDs. The `site` plugin in `vite.config.js` reads it to fill `%SITE_NAME%`, `%DESCRIPTION%` and `%CONTACT_EMAIL%` in every page, to add canonical/`og:url`/`og:image` tags (only when `url` is set) and the AdSense script (only in builds, only when `adsense.client` is set), and to emit `robots.txt`, `sitemap.xml` and `ads.txt`. Don't hand-write those three files in `public/`. The build is multi-page (`index.html`, `about.html`, `privacy.html`, listed in `PAGES`): add new pages there so they're built and put in the sitemap. The feature strip, how-it-works steps, tips and FAQ (a `<details>` accordion) are static HTML in `index.html` below `#root`, so crawlers see them without JS. Their small gray-grid illustrations are inline SVGs. Styles live in the "Content below the tool" part of `styles.css`. [src/components/AdSlot.jsx](src/components/AdSlot.jsx) is the single in-app ad unit, placed below the workspace. Keep ads away from the upload and export controls, which AdSense counts as an accidental-click risk.
 
 ## Architecture
 
