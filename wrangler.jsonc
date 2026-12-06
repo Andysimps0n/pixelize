@@ -1,9 +1,13 @@
 // Cloudflare Worker that serves the built static site. There's no server code:
-// Workers Builds runs `npm run build`, then `npx wrangler deploy` uploads dist/.
+// `npx wrangler deploy` runs `npm run build` itself (see "build" below), then uploads dist/,
+// so no build command is needed in the Cloudflare dashboard.
 {
   // Must match the Worker's name in the Cloudflare dashboard.
   "name": "pixelize",
   "compatibility_date": "2026-12-01",
+  "build": {
+    "command": "npm run build"
+  },
   "assets": {
     "directory": "./dist",
     // Serves about.html at /about and redirects /about.html there.
