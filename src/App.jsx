@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import AdSlot from './components/AdSlot'
 import Dropdown from './components/Dropdown'
 import { DEFAULT_ADJUST, FULL_TONES, isDefaultAdjust } from './lib/adjust'
 import { exportPng, exportSvg, loadImageData, renderGrid } from './lib/pixelate'
@@ -293,6 +294,8 @@ export default function App() {
           )}
         </aside>
       </div>
+
+      <AdSlot />
 
       <input
         ref={inputRef}

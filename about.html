@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About &amp; contact · %SITE_NAME%</title>
+    <meta name="description" content="About %SITE_NAME%, a free in-browser tool that turns photos into grids of gray shapes, and how to get in touch." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="%SITE_NAME%" />
+    <meta property="og:title" content="About %SITE_NAME%" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main class="doc">
+      <a class="back" href="./">← Back to %SITE_NAME%</a>
+
+      <header class="doc-hero">
+        <span class="eyebrow">About</span>
+        <h1>Photos, turned into grids of gray.</h1>
+        <p>
+          %SITE_NAME% turns any photo into a grid of squares, circles, stars and other shapes. Use it
+          for halftone-style posters, profile pictures, pattern studies or vector artwork for print and
+          plotting.
+        </p>
+      </header>
+
+      <div class="about-grid">
+        <section class="card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <h2>Private by design</h2>
+          <p>
+            The tool runs entirely in your browser. Your photo is processed on your own device and is
+            never uploaded to a server.
+          </p>
+        </section>
+        <section class="card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><circle cx="16.5" cy="16.5" r="3.5"/></svg>
+          <h2>How it works</h2>
+          <p>
+            Each cell averages the brightness of the pixels underneath it, and that value sets the
+            cell's shade of gray. Export as a PNG image or an SVG vector file.
+          </p>
+        </section>
+        <section class="card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+          <h2>Free to use</h2>
+          <p>
+            No account, watermark or export limit. Ads pay for hosting and development. The
+            <a href="./privacy.html">privacy policy</a> explains how they use cookies.
+          </p>
+        </section>
+      </div>
+
+      <section class="contact" id="contact">
+        <div>
+          <h2>Get in touch</h2>
+          <p>Questions, bug reports or ideas for new shapes are all welcome.</p>
+        </div>
+        <a class="button" href="mailto:%CONTACT_EMAIL%">%CONTACT_EMAIL%</a>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <span>© %SITE_NAME%</span>
+      <nav>
+        <a href="./">Home</a>
+        <a href="./privacy.html">Privacy policy</a>
+      </nav>
+    </footer>
+  </body>
+</html>
